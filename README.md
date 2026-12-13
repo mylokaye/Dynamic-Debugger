@@ -1,4 +1,4 @@
-![Form Debugger — browser extension by Mylo Kaye](docs/form-debugger-banner.jpg)
+![Form Debugger — browser extension by Mylo Kaye](docs/banner.jpg)
 
 # Form Debugger
 
