@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Проверяйте формы Dynamics 365 Journeys: копируйте ID форм, редактируйте скрытые поля и обходите кэш форм." },
   "extensionDetails": { "message": "Сведения о расширении" },
   "extensionToggleLabel": { "message": "Функции расширения" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Проверка кэша…" },
   "cacheBypassSet": { "message": "Обход кэша задан" },
   "cacheBypassInactive": { "message": "Обход не задан" },
-  "cacheNotApplicable": { "message": "Не применимо" },
-  "cacheStatusUnavailable": { "message": "Статус недоступен" },
+  "noFormDetected": { "message": "Форма не обнаружена" },
   "formIdLabel": { "message": "ID формы:" },
   "copyFormId": { "message": "Копировать ID формы" },
   "copied": { "message": "Скопировано" },

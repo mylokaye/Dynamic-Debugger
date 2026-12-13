@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Depure formulários do Dynamics 365 Journeys: copie IDs, edite campos ocultos e ignore a cache do formulário." },
   "extensionDetails": { "message": "Detalhes da extensão" },
   "extensionToggleLabel": { "message": "Funcionalidades da extensão" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "A verificar cache…" },
   "cacheBypassSet": { "message": "Ignorar cache definido" },
   "cacheBypassInactive": { "message": "Desvio inativo" },
-  "cacheNotApplicable": { "message": "Não aplicável" },
-  "cacheStatusUnavailable": { "message": "Estado indisponível" },
+  "noFormDetected": { "message": "Nenhum formulário detetado" },
   "formIdLabel": { "message": "ID do formulário:" },
   "copyFormId": { "message": "Copiar ID do formulário" },
   "copied": { "message": "Copiado" },

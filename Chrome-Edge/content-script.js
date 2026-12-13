@@ -119,6 +119,7 @@ function applyExtensionState(enabled) {
     if (extensionEnabled) {
       startExtensionFeatures();
     } else {
+      bulkLookup.close();
       stopExtensionFeatures();
     }
   }
@@ -585,7 +586,7 @@ function monitorFormMutations() {
 }
 
 /**
- * Update running content-script features when the popup changes the state.
+ * Update running content-script features when the side panel changes the state.
  */
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== 'local') return;
@@ -601,10 +602,34 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 });
 
 /**
- * Message listener to respond to popup requests for form information.
+ * Message listener to respond to side panel requests for form information.
  */
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message.type !== 'string') return;
+
+  const {LOOKUP_PROGRESS, STOP_LOOKUP, DISMISS_LOOKUP} = CONFIG.MESSAGE_TYPES;
+  if ([LOOKUP_PROGRESS, STOP_LOOKUP, DISMISS_LOOKUP].includes(message.type)) {
+    sendResponse(bulkLookup.getProgress(message.type, message.id));
+    return;
+  }
+
+  if (message.type === CONFIG.MESSAGE_TYPES.OPEN_LOOKUP || message.type === CONFIG.MESSAGE_TYPES.RUN_LOOKUP) {
+    const open = () => {
+      if (!extensionEnabled || !CONFIG.isLookupUrl(location.href) || !document.body) {
+        sendResponse({opened: false});
+        return;
+      }
+      sendResponse(message.type === CONFIG.MESSAGE_TYPES.OPEN_LOOKUP
+        ? bulkLookup.scan()
+        : bulkLookup.start(message.rowId, message.text));
+    };
+    if (extensionStateReady) {
+      open();
+      return;
+    }
+    extensionStateWaiters.push(open);
+    return true;
+  }
 
   if (message.type !== CONFIG.MESSAGE_TYPES.GET_FORM_INFO) return;
 

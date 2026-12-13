@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Debugger</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface: #fbfbfb;
+      --text: #171717;
+      --text-muted: #6d6d6d;
+      --border: #e7e7e7;
+      --success: #07883b;
+      --success-surface: #f5fbf7;
+      --focus: #3360c5;
+      --radius: 17px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+    }
+
+    body { color:var(--text); font-size:14px; line-height:1.5; }
+    button, select, textarea { font:inherit; color:inherit; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; }
+    [hidden] { display:none !important; }
+    main { padding:4px 16px 16px; max-width:580px; margin:auto; }
+    .panel-header,.extension-toggle { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    p { color:#595959; margin:6px 0 16px; font-size:13px; }
+    .extension-toggle { clear:both; padding:12px 0 4px; }
+    .extension-toggle-label { font-size:13px; font-weight:600; }
+    [role=tablist] { display:flex; margin-bottom:16px; border-bottom:1px solid var(--border); }
+    [role=tab] { flex:1; position:relative; border:0; background:none; padding:10px 0; font-weight:600; color:#626262; }
+    [role=tab][aria-selected=true] { color:var(--focus); }
+    [role=tab][aria-selected=true]::after { content:""; position:absolute; inset:auto 0 -1px; border-bottom:3px solid; }
+    .cache-status { display:inline-block; color:#066a30; background:var(--success-surface); border:1px solid; border-radius:9px; font-size:12px; padding:5px 10px; }
+    .cache-status.is-disabled { color:#555; background:#f5f5f5; border-color:#bbb; }
+    .extension-toggle-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .extension-toggle-state {
+      min-width: 48px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      text-align: right;
+    }
+
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      display: inline-flex;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .switch-track {
+      width: 38px;
+      height: 22px;
+      display: block;
+      background: #c4c4c4;
+      border: 1px solid #a9a9a9;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+      transition: transform 0.16s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--focus);
+      border-color: var(--focus);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(16px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .switch input:disabled + .switch-track {
+      cursor: wait;
+      opacity: 0.6;
+    }
+
+    .form-id, .empty-state { display:grid; width:100%; text-align:left; padding:14px; gap:5px;
+      border:1px solid var(--border); background:var(--surface); border-radius:12px; margin-top:18px; }
+    .form-id-label, label { font-size:13px; font-weight:600; }
+    .form-id-value { overflow-wrap:anywhere; font-size:13px; color:var(--focus); }
+    .empty-state button { background:white; border:1px solid #bbb; border-radius:8px; padding:6px 14px; font-weight:600; color:var(--text); }
+    .empty-state button:hover { border-color:var(--focus); color:var(--focus); }
+    .empty-state { margin-top:0; text-align:center; gap:10px; min-height:72px; place-items:center; color:#595959; font-size:13px; }
+    #cache-status:not([hidden]) + #form-empty { margin-top:18px; }
+    #cache-status[hidden] ~ #form-id { margin-top:0; }
+    .form-id.is-copied .form-id-value { color:var(--success); }
+    #lookup-progress { background:var(--surface); border:1px solid var(--border); border-radius:12px;
+      padding:12px; font-size:13px; }
+    #lookup-progress strong { color:var(--focus); }
+    #progress-action { background:white; border:1px solid #bbb; border-radius:8px; padding:5px 10px; }
+    #progress-text { display:block; margin-top:6px; white-space:pre-wrap; overflow-wrap:anywhere;
+      max-height:32vh; overflow:auto; }
+    footer { margin:24px 0 12px; padding-top:10px; border-top:1px solid var(--border); font-size:12px; }
+    #extension-version { float:left; color:#595959; line-height:28px; }
+    summary { width:fit-content; margin-left:auto; line-height:28px; cursor:pointer; color:#555; }
+    #extension-info { background:none; border:0; padding:6px 0; color:var(--focus); }
+    #form-hint:empty { display:none; }
+    #form-hint, #lookup-status { display:block; margin:0 0 14px; color:#555; font-size:13px; }
+    #lookup select, #lookup textarea { width:100%; padding:9px; margin:5px 0 14px; border:1px solid #aaa; border-radius:9px; resize:vertical; }
+    #lookup-actions:not(.empty-state) button { border:1px solid var(--border); border-radius:9px; background:white; padding:8px 14px; font-weight:600; }
+    #lookup #lookup-run { flex:1; background:var(--focus); color:white; border-color:var(--focus); }
+    #lookup button:disabled { opacity:.5; }
+    :focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div role="tablist" aria-label="Tools">
+      <button role="tab" type="button" id="debug-tab" aria-selected="true">Detect</button>
+      <button role="tab" type="button" id="bulk-lookup" aria-selected="false" tabindex="-1">Fill</button>
+    </div>
+    <section role="tabpanel" id="debugger" aria-labelledby="debug-tab" tabindex="0">
+      <p id="form-hint"></p>
+      <div class="cache-status is-disabled" id="cache-status" role="status">Checking cache…</div>
+      <div class="empty-state" id="form-empty" hidden>
+        <span id="form-empty-message" role="status"></span>
+        <button type="button" id="form-refresh">Refresh</button>
+      </div>
+      <button hidden class="form-id" id="form-id" type="button" title="Copy Form ID">
+        <span class="form-id-label" id="form-id-label">Form ID:</span>
+        <span class="form-id-value" id="form-id-value" aria-live="polite"></span>
+      </button>
+    </section>
+    <section role="tabpanel" id="lookup" aria-labelledby="bulk-lookup" tabindex="0" hidden lang="en">
+          <output id="lookup-status"></output>
+          <div id="lookup-fields" hidden>
+            <label for="lookup-row">Lookup row</label>
+            <select id="lookup-row"></select>
+            <label for="lookup-values">Names, one per line</label>
+            <textarea id="lookup-values" rows="7" spellcheck="false" aria-describedby="lookup-status"></textarea>
+          </div>
+          <div id="lookup-actions" hidden>
+            <span id="lookup-empty-message" role="status" hidden></span>
+            <button type="button" id="lookup-refresh">Refresh</button>
+            <button type="button" id="lookup-run" disabled>Populate</button>
+          </div>
+    </section>
+    <footer>
+      <span id="extension-version"></span>
+      <details id="extension-details">
+        <summary>Settings</summary>
+        <div class="extension-toggle">
+          <span class="extension-toggle-label" id="extension-toggle-label">Extension features</span>
+          <div class="extension-toggle-control">
+            <span class="extension-toggle-state" id="extension-toggle-state" role="status">Enabled</span>
+            <label class="switch">
+              <input id="extension-toggle" type="checkbox" aria-labelledby="extension-toggle-label" aria-describedby="extension-toggle-state" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+        <button id="extension-info" type="button">Open support</button>
+      </details>
+    </footer>
+    <section id="lookup-progress" lang="en" aria-label="Fill progress" hidden>
+      <div class="panel-header">
+        <span><strong>Dynamic Debugger</strong> · Fill</span>
+        <button id="progress-action" type="button">Stop</button>
+      </div>
+      <output id="progress-text" aria-live="polite"></output>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

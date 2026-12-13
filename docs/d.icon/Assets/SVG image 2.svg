@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 360-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128.803 128.836">
+ <defs>
+  <linearGradient id="gradient1" x1="5" x2="5" y2="128.756" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#3f9bff" stop-opacity="1"/>
+   <stop offset="1" stop-color="#007aff" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="gradient2" x1="5" x2="5" y2="128.756" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="white" stop-opacity="1"/>
+   <stop offset="1" stop-color="#e2e2e2" stop-opacity="1"/>
+  </linearGradient>
+ </defs>
+ <g>
+  <rect height="128.836" opacity="0" width="128.803" x="0" y="0"/>
+  <path d="M64.3778 128.756C99.9435 128.756 128.803 99.9435 128.803 64.3778C128.803 28.8122 99.9435 0 64.3778 0C28.8596 0 0 28.8122 0 64.3778C0 99.9435 28.8596 128.756 64.3778 128.756ZM64.3778 117.642C34.9288 117.642 11.1388 93.8269 11.1388 64.3778C11.1388 34.9288 34.9288 11.1139 64.3778 11.1139C93.8269 11.1139 117.642 34.9288 117.642 64.3778C117.642 93.8269 93.8269 117.642 64.3778 117.642Z" fill="url(#gradient1)"/>
+  <path d="M47.9002 92.4088L64.0128 92.4088C81.3955 92.4088 91.3425 82.235 91.3425 63.8426C91.3425 45.849 81.468 35.6023 64.0128 35.6023L47.9002 35.6023C44.4089 35.6023 42.5993 37.8944 42.5993 41.5255L42.5993 86.4632C42.5993 90.1048 44.3984 92.4088 47.9002 92.4088ZM52.6929 84.3113L52.6929 43.7353L62.5998 43.7353C74.2112 43.7353 80.7351 50.8073 80.7351 63.9599C80.7351 77.5219 74.2812 84.3113 62.5998 84.3113Z" fill="url(#gradient2)"/>
+ </g>
+</svg>

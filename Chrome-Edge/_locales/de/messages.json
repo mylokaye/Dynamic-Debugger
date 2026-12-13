@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Dynamics 365 Journeys-Formulare prüfen: Formular-IDs kopieren, ausgeblendete Felder bearbeiten und den Formularcache umgehen." },
   "extensionDetails": { "message": "Erweiterungsdetails" },
   "extensionToggleLabel": { "message": "Erweiterungsfunktionen" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Cache wird geprüft…" },
   "cacheBypassSet": { "message": "Cache-Umgehung gesetzt" },
   "cacheBypassInactive": { "message": "Umgehung inaktiv" },
-  "cacheNotApplicable": { "message": "Nicht anwendbar" },
-  "cacheStatusUnavailable": { "message": "Status nicht verfügbar" },
+  "noFormDetected": { "message": "Kein Formular erkannt" },
   "formIdLabel": { "message": "Formular-ID:" },
   "copyFormId": { "message": "Formular-ID kopieren" },
   "copied": { "message": "Kopiert" },

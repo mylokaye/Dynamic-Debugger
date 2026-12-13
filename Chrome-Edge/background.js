@@ -3,6 +3,10 @@
 // Import config.js into the service worker
 importScripts('config.js');
 
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {
+  console.error(CONFIG.LOGGING.PREFIX, "Could not configure the toolbar side panel.");
+});
+
 /**
  * Listens for tab URL updates and applies cache bypass on the Marketing domain
  * while the extension is enabled. The loading event also covers a normal refresh

@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Debuguj formularze Dynamics 365 Journeys: kopiuj ich ID, edytuj ukryte pola i omijaj pamięć podręczną formularzy." },
   "extensionDetails": { "message": "Szczegóły rozszerzenia" },
   "extensionToggleLabel": { "message": "Funkcje rozszerzenia" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Sprawdzanie pamięci…" },
   "cacheBypassSet": { "message": "Omijanie pamięci ustawione" },
   "cacheBypassInactive": { "message": "Omijanie nieaktywne" },
-  "cacheNotApplicable": { "message": "Nie dotyczy" },
-  "cacheStatusUnavailable": { "message": "Status niedostępny" },
+  "noFormDetected": { "message": "Nie wykryto formularza" },
   "formIdLabel": { "message": "ID formularza:" },
   "copyFormId": { "message": "Kopiuj ID formularza" },
   "copied": { "message": "Skopiowano" },

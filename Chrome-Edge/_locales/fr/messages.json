@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Déboguez les formulaires Dynamics 365 Journeys : copiez les ID, modifiez les champs masqués et contournez le cache." },
   "extensionDetails": { "message": "Détails de l’extension" },
   "extensionToggleLabel": { "message": "Fonctionnalités de l’extension" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Vérification du cache…" },
   "cacheBypassSet": { "message": "Contournement défini" },
   "cacheBypassInactive": { "message": "Contournement inactif" },
-  "cacheNotApplicable": { "message": "Non applicable" },
-  "cacheStatusUnavailable": { "message": "Statut indisponible" },
+  "noFormDetected": { "message": "Aucun formulaire détecté" },
   "formIdLabel": { "message": "ID du formulaire :" },
   "copyFormId": { "message": "Copier l’ID du formulaire" },
   "copied": { "message": "Copié" },

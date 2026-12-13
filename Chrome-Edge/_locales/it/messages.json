@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Analizza i moduli Dynamics 365 Journeys: copia gli ID, modifica i campi nascosti e aggira la cache." },
   "extensionDetails": { "message": "Dettagli estensione" },
   "extensionToggleLabel": { "message": "Funzioni dell'estensione" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Verifica cache…" },
   "cacheBypassSet": { "message": "Bypass cache impostato" },
   "cacheBypassInactive": { "message": "Bypass inattivo" },
-  "cacheNotApplicable": { "message": "Non applicabile" },
-  "cacheStatusUnavailable": { "message": "Stato non disponibile" },
+  "noFormDetected": { "message": "Nessun modulo rilevato" },
   "formIdLabel": { "message": "ID modulo:" },
   "copyFormId": { "message": "Copia ID modulo" },
   "copied": { "message": "Copiato" },

@@ -1,5 +1,7 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "lookupWrongPage": { "message": "Open an HTTPS Dynamics CRM segment in Edit mode." },
+  "lookupUnavailable": { "message": "Open a Dynamics form to pre fill a fields content." },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Debug Dynamics 365 Journeys forms: copy Form IDs, edit hidden fields, and bypass form cache." },
   "extensionDetails": { "message": "Extension details" },
   "extensionToggleLabel": { "message": "Extension features" },
@@ -13,8 +15,7 @@
   "cacheChecking": { "message": "Checking cache…" },
   "cacheBypassSet": { "message": "Cache bypass set" },
   "cacheBypassInactive": { "message": "Bypass inactive" },
-  "cacheNotApplicable": { "message": "Not applicable" },
-  "cacheStatusUnavailable": { "message": "Status unavailable" },
+  "noFormDetected": { "message": "No form detected" },
   "formIdLabel": { "message": "Form ID:" },
   "copyFormId": { "message": "Copy Form ID" },
   "copied": { "message": "Copied" },

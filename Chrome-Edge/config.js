@@ -1,11 +1,11 @@
 /**
- * config.js — Central configuration file for the Form Debugger extension
+ * config.js — Central configuration file for the Dynamic Debugger extension
  *
  * This file contains all constants, magic numbers, and configuration values used
  * throughout the extension. Centralizing these values makes the code more maintainable
  * and easier to modify.
  *
- * The content script, popup, and classic service worker share this configuration
+ * The content script, side panel, and classic service worker share this configuration
  * through a classic script; there is no module build step.
  */
 
@@ -26,7 +26,7 @@ CONFIG.ELEMENT_IDS = {
  */
 CONFIG.LOGGING = {
   /** Prefix for all console log messages */
-  PREFIX: "[Form Debugger]",
+  PREFIX: "[Dynamic Debugger]",
   /** Blue brand treatment for the plugin name */
   PREFIX_STYLE: "color: #3360C5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600;",
   /** Matching typography with black diagnostic text */
@@ -73,8 +73,6 @@ CONFIG.CACHE_STATUS = {
   CHECKING: { message: "cacheChecking", fallback: "Checking cache…" },
   SET: { message: "cacheBypassSet", fallback: "Cache bypass set" },
   INACTIVE: { message: "cacheBypassInactive", fallback: "Bypass inactive" },
-  NOT_APPLICABLE: { message: "cacheNotApplicable", fallback: "Not applicable" },
-  UNAVAILABLE: { message: "cacheStatusUnavailable", fallback: "Status unavailable" },
   DISABLED: { message: "extensionDisabled", fallback: "Extension disabled" }
 };
 
@@ -120,7 +118,28 @@ CONFIG.SELECTORS = {
  * @const {Object}
  */
 CONFIG.MESSAGE_TYPES = {
+  LOOKUP_PROGRESS: "dynamics.lookup.progress",
+  STOP_LOOKUP: "dynamics.lookup.stop",
+  DISMISS_LOOKUP: "dynamics.lookup.dismiss",
+  RUN_LOOKUP: "dynamics.lookup.run",
+  OPEN_LOOKUP: "dynamics.lookup.open",
   GET_FORM_INFO: "GET_FORM_INFO"
+};
+
+CONFIG.LOOKUP = {
+  picker: 'input.ms-BasePicker-input[role="combobox"]',
+  unavailable: ':disabled, [disabled], [aria-disabled="true" i], [inert]',
+  progressMs: 300,
+  pollMs: 100,
+  stableMs: 1000,
+  searchMs: 5500,
+  verifyMs: 2500
+};
+
+CONFIG.isLookupUrl = (url) => {
+  if (!URL.canParse(url)) return false;
+  const { protocol, hostname } = new URL(url);
+  return protocol === "https:" && /^[a-z0-9-]+\.crm\d*\.dynamics\.com$/.test(hostname);
 };
 
 CONFIG.HIDDEN_FIELD_DEBUG = {

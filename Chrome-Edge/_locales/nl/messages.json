@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Inspecteer Dynamics 365 Journeys-formulieren: kopieer formulier-ID's, bewerk verborgen velden en omzeil de cache." },
   "extensionDetails": { "message": "Extensiedetails" },
   "extensionToggleLabel": { "message": "Extensiefuncties" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "Cache controleren…" },
   "cacheBypassSet": { "message": "Cacheomzeiling ingesteld" },
   "cacheBypassInactive": { "message": "Omzeiling inactief" },
-  "cacheNotApplicable": { "message": "Niet van toepassing" },
-  "cacheStatusUnavailable": { "message": "Status niet beschikbaar" },
+  "noFormDetected": { "message": "Geen formulier gedetecteerd" },
   "formIdLabel": { "message": "Formulier-ID:" },
   "copyFormId": { "message": "Formulier-ID kopiëren" },
   "copied": { "message": "Gekopieerd" },

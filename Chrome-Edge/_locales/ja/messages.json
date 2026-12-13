@@ -1,5 +1,5 @@
 {
-  "extensionName": { "message": "Form Debugger" },
+  "extensionName": { "message": "Dynamic Debugger" },
   "extensionDescription": { "message": "Dynamics 365 Journeys フォームを検査し、フォーム ID のコピー、非表示フィールドの編集、キャッシュの回避を行います。" },
   "extensionDetails": { "message": "拡張機能の詳細" },
   "extensionToggleLabel": { "message": "拡張機能の機能" },
@@ -13,8 +13,7 @@
   "cacheChecking": { "message": "キャッシュを確認中…" },
   "cacheBypassSet": { "message": "キャッシュ回避設定済み" },
   "cacheBypassInactive": { "message": "キャッシュ回避なし" },
-  "cacheNotApplicable": { "message": "対象外" },
-  "cacheStatusUnavailable": { "message": "状態を取得できません" },
+  "noFormDetected": { "message": "フォームが検出されませんでした" },
   "formIdLabel": { "message": "フォーム ID:" },
   "copyFormId": { "message": "フォーム ID をコピー" },
   "copied": { "message": "コピーしました" },

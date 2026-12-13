@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.4.1",
+  "version": "2.0.13",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "scripting",
+    "sidePanel"
   ],
   "host_permissions": [
     "*://*.dynamics.com/*"
@@ -14,11 +16,13 @@
   "background": {
     "service_worker": "background.js"
   },
+  "side_panel": { "default_path": "sidepanel.html" },
   "action": {
-    "default_popup": "popup.html",
     "default_title": "__MSG_extensionName__",
     "default_icon": {
       "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
@@ -26,12 +30,14 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["config.js", "content-script.js"],
+      "js": ["config.js", "bulk-lookup.js", "content-script.js"],
       "run_at": "document_start"
     }
   ],
   "icons": {
     "16": "icons/icon16.png",
+    "24": "icons/icon24.png",
+    "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   }
