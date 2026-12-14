@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Depura formularios de Dynamics 365 Journeys: copia sus IDs, edita campos ocultos y omite la caché del formulario." },
+  "extensionDescription": { "message": "Detecta formularios de Dynamics 365 Journeys, copia sus ID, edita campos ocultos y rellena campos de búsqueda en bloque." },
   "extensionDetails": { "message": "Detalles de la extensión" },
   "extensionToggleLabel": { "message": "Funciones de la extensión" },
   "enabled": { "message": "Activadas" },

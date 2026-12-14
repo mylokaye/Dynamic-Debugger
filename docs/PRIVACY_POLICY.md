@@ -1,6 +1,6 @@
 # Dynamic Debugger privacy policy
 
-Prepared for version 2.0.13 on 13 December 2026. This source is ready to publish at the extension's public privacy-policy URL; preparing it here does not change that website.
+Prepared for version 2.0.16 on 13 December 2026. This source is ready to publish at the extension's public privacy-policy URL; preparing it here does not change that website.
 
 Dynamic Debugger is an independent Chrome and Microsoft Edge extension by Mylo Kaye for inspecting and testing Dynamics 365 Customer Insights - Journeys forms.
 
@@ -12,7 +12,7 @@ Editing a debug copy updates the original form control. If you submit the websit
 
 ## Bulk lookup
 
-On supported HTTPS Dynamics CRM tenants, opening Fill shows editable picker labels in the side panel. Names pass from the side panel to the active tab’s extension script when you choose Populate. Populate compares existing selections and suggestions and enters pasted names into the selected picker. Dynamics can transmit searches under its own privacy terms before saving. The latest result for the tab remains in memory for the side panel until dismissed, replaced, disabled or the document is unloaded. The extension keeps the list in memory, never logs it and does not send it to another service.
+Fill lists editable Dynamics CRM pickers and Journeys lookups on HTTPS pages, including forms embedded by third-party sites. The host page can read names entered into its lookup fields. Names pass from the side panel to the active tab’s extension script when you choose Populate. Populate compares existing selections and suggestions and enters pasted names into the selected picker. Dynamics can transmit searches under its own privacy terms before saving. The latest result for the tab remains in memory for the side panel until dismissed, replaced, disabled or the document is unloaded. The extension keeps the list in memory, never logs it and does not send it to another service.
 
 ## Cache bypass and page URLs
 
@@ -24,7 +24,7 @@ The extension stores one enabled/disabled preference through `chrome.storage.loc
 
 ## Permissions
 
-- `scripting` lets Detect read the Form ID on Refresh if the content script is absent. It also lets Fill reconnect the packaged scripts when you select Refresh on an already-open Dynamics CRM tab. It uses existing site access and does not reload the page.
+- `scripting` lets Detect read the Form ID on Refresh if the content script is absent. It also lets Fill reconnect the packaged scripts when you select Refresh on an already-open HTTPS form tab. It uses existing site access and does not reload the page.
 - `sidePanel` displays extension controls alongside the active tab without granting additional website access.
 - `activeTab` lets the invoked side panel read the active tab URL and request the detected Form ID or open Bulk lookup.
 - `storage` remembers whether extension features are enabled.

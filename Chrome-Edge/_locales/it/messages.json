@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Analizza i moduli Dynamics 365 Journeys: copia gli ID, modifica i campi nascosti e aggira la cache." },
+  "extensionDescription": { "message": "Rileva i moduli Dynamics 365 Journeys, copia gli ID, modifica i campi nascosti e compila in blocco i campi di ricerca." },
   "extensionDetails": { "message": "Dettagli estensione" },
   "extensionToggleLabel": { "message": "Funzioni dell'estensione" },
   "enabled": { "message": "Attivate" },

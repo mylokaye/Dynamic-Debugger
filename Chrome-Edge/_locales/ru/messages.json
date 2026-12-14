@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Проверяйте формы Dynamics 365 Journeys: копируйте ID форм, редактируйте скрытые поля и обходите кэш форм." },
+  "extensionDescription": { "message": "Находите формы Dynamics 365 Journeys, копируйте их ID, изменяйте скрытые поля и заполняйте поля подстановки списком." },
   "extensionDetails": { "message": "Сведения о расширении" },
   "extensionToggleLabel": { "message": "Функции расширения" },
   "enabled": { "message": "Включены" },

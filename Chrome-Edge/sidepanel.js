@@ -78,7 +78,17 @@ for (const tab of tabs) {
 }
 
 function updatePopulate() {
-  populate.disabled = !lookupRow.value || !lookupValues.value.trim() || refreshLookup.disabled;
+  const single = lookupRow.selectedOptions[0]?.dataset.single === "true";
+  const multiple = single && /[\r\n\t]/.test(lookupValues.value.trim());
+  document.querySelector('label[for="lookup-values"]').textContent = single ? "Name" : "Names, one per line";
+  lookupValues.rows = single ? 2 : 7;
+  lookupValues.setCustomValidity(multiple ? "Enter one name for this lookup." : "");
+  if (!lookupFields.hidden && !refreshLookup.disabled) {
+    lookupStatus.textContent = multiple ? "Enter one name for this lookup."
+      : single ? "Enter one exact name. Clear any existing selection on the form first."
+      : "Uses the first available exact match. Review records before saving.";
+  }
+  populate.disabled = multiple || !lookupRow.value || !lookupValues.value.trim() || refreshLookup.disabled;
 }
 
 // Static content scripts do not attach retroactively to already-open tabs.
@@ -89,7 +99,7 @@ async function reconnectLookup(tabId, request) {
   if (tab?.id !== tabId || !CONFIG.isLookupUrl(tab.url) || request !== scanNumber) return;
   const [probe] = await chrome.scripting.executeScript({
     target: {tabId},
-    func: () => ({origin: location.origin, loaded: Boolean(globalThis.CONFIG)})
+    func: () => ({origin: location.origin, loaded: typeof bulkLookup !== "undefined"})
   });
   if (!probe?.documentId || probe.result?.origin !== new URL(tab.url).origin ||
       probe.result.loaded || request !== scanNumber) return;
@@ -135,7 +145,7 @@ async function scanLookup(reconnect = false) {
   refreshLookup.disabled = false;
   if (!CONFIG.isLookupUrl(activeTabUrl)) {
     displayLookupActions(true);
-    lookupStatus.textContent = getMessage("lookupWrongPage", "Open an HTTPS Dynamics CRM segment in Edit mode.");
+    lookupStatus.textContent = getMessage("lookupWrongPage", "Open a Dynamics form field to fill.");
     return;
   }
   lookupRow.replaceChildren(new Option("Choose a lookup", ""));
@@ -151,23 +161,23 @@ async function scanLookup(reconnect = false) {
     }
     if (!Array.isArray(result?.rows)) {
       displayLookupActions(true);
-      lookupStatus.textContent = "The page isn’t ready. Open an editable segment and choose Refresh.";
+      lookupStatus.textContent = "The page isn’t ready. Choose Refresh when the form loads.";
       return;
     }
-    result.rows.forEach(({id, name, focused}, index) => {
-      lookupRow.add(new Option((index + 1) + " · " + name, id));
+    result.rows.forEach(({id, name, focused, single}, index) => {
+      const option = new Option((index + 1) + " · " + name, id);
+      option.dataset.single = String(single);
+      lookupRow.add(option);
       if (focused || result.rows.length === 1) lookupRow.value = id;
     });
     displayLookupActions(!result.rows.length);
-    lookupStatus.textContent = result.rows.length
-      ? "Uses the first available exact match. Review records before saving."
-      : "Open an editable Dynamics multi-value lookup and choose Refresh.";
+    if (!result.rows.length) lookupStatus.textContent = getMessage("lookupWrongPage", "Open a Dynamics form field to fill.");
   } catch {
     if (request !== scanNumber) return;
     displayLookupActions(true);
     lookupStatus.textContent = reconnect
       ? "Couldn’t connect. Check Dynamic Debugger’s site access for this Dynamics tab, then choose Refresh."
-      : getMessage("lookupUnavailable", "Open a Dynamics form to pre fill a fields content.");
+      : getMessage("lookupUnavailable", "Open a Dynamics form field to fill.");
   } finally {
     if (request === scanNumber) {
       refreshLookup.disabled = false;
@@ -203,7 +213,7 @@ populate.addEventListener("click", async () => {
     }
     lookupStatus.textContent = "Lookup changed or busy. Choose Refresh and check the row.";
   } catch {
-    lookupStatus.textContent = getMessage("lookupUnavailable", "Open a Dynamics form to pre fill a fields content.");
+    lookupStatus.textContent = getMessage("lookupUnavailable", "Open a Dynamics form field to fill.");
   }
   refreshLookup.disabled = false;
   lookupRow.value = "";
@@ -349,8 +359,20 @@ function updateFormId(formId, message = "") {
  * Queries the active tab for its detected Dynamics Form ID.
  */
 let queryNumber = 0;
+let formQueryTimer;
 function queryFormInfo(enabled = extensionEnabled, manual = false) {
   const request = ++queryNumber;
+  clearTimeout(formQueryTimer);
+  formQueryTimer = setTimeout(() => {
+    ++queryNumber; // Ignore late replies, including the manual injection fallback.
+    updateFormId(null, "Form scan timed out. Try Refresh when the page responds.");
+  }, 5000);
+
+  function finish(formId, message) {
+    clearTimeout(formQueryTimer);
+    updateFormId(formId, message);
+  }
+
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const error = chrome.runtime.lastError;
     if (request !== queryNumber) return;
@@ -361,7 +383,7 @@ function queryFormInfo(enabled = extensionEnabled, manual = false) {
       lookupValues.value = "";
       scanLookup();
       updateCacheStatusUI();
-      updateFormId(null, manual ? "Cannot inspect this page." : "");
+      finish(null, manual ? "Cannot inspect this page." : "");
       return;
     }
 
@@ -377,7 +399,7 @@ function queryFormInfo(enabled = extensionEnabled, manual = false) {
     updateCacheStatusUI();
 
     if (!enabled) {
-      updateFormId(null);
+      finish(null);
       return;
     }
 
@@ -394,19 +416,19 @@ function queryFormInfo(enabled = extensionEnabled, manual = false) {
           });
           if (request !== queryNumber) return;
           const id = frame.result;
-          updateFormId(id === null ? null : id || getMessage("unknown", "Unknown"));
+          finish(id === null ? null : id || getMessage("unknown", "Unknown"));
           if (id !== null) formIdButton.focus();
         } catch {
-          if (request === queryNumber) updateFormId(null, "Cannot inspect this page. Check site access.");
+          if (request === queryNumber) finish(null, "Cannot inspect this page. Check site access.");
         }
         return;
       }
       if (error || !response || response.extensionEnabled === false || response.formIdDetected !== true) {
-        updateFormId(null);
+        finish(null);
         return;
       }
 
-      updateFormId(response.formId || getMessage("unknown", "Unknown"));
+      finish(response.formId || getMessage("unknown", "Unknown"));
       if (manual) formIdButton.focus();
     });
   });

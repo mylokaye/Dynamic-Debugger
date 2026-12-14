@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Inspecteer Dynamics 365 Journeys-formulieren: kopieer formulier-ID's, bewerk verborgen velden en omzeil de cache." },
+  "extensionDescription": { "message": "Detecteer Dynamics 365 Journeys-formulieren, kopieer ID’s, bewerk verborgen velden en vul opzoekvelden in bulk in." },
   "extensionDetails": { "message": "Extensiedetails" },
   "extensionToggleLabel": { "message": "Extensiefuncties" },
   "enabled": { "message": "Ingeschakeld" },

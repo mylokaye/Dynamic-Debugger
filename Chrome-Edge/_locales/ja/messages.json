@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Dynamics 365 Journeys フォームを検査し、フォーム ID のコピー、非表示フィールドの編集、キャッシュの回避を行います。" },
+  "extensionDescription": { "message": "Dynamics 365 Journeys フォームを検出し、フォーム ID のコピー、非表示フィールドの編集、検索フィールドへの一括入力を行います。" },
   "extensionDetails": { "message": "拡張機能の詳細" },
   "extensionToggleLabel": { "message": "拡張機能の機能" },
   "enabled": { "message": "有効" },

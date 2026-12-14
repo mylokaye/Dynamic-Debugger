@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Déboguez les formulaires Dynamics 365 Journeys : copiez les ID, modifiez les champs masqués et contournez le cache." },
+  "extensionDescription": { "message": "Détectez les formulaires Dynamics 365 Journeys, copiez les ID, éditez les champs masqués et remplissez en lot les champs de recherche." },
   "extensionDetails": { "message": "Détails de l’extension" },
   "extensionToggleLabel": { "message": "Fonctionnalités de l’extension" },
   "enabled": { "message": "Activées" },

@@ -1,8 +1,8 @@
 {
-  "lookupWrongPage": { "message": "Open an HTTPS Dynamics CRM segment in Edit mode." },
-  "lookupUnavailable": { "message": "Open a Dynamics form to pre fill a fields content." },
+  "lookupWrongPage": { "message": "Open a Dynamics form field to fill." },
+  "lookupUnavailable": { "message": "Open a Dynamics form field to fill." },
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Debug Dynamics 365 Journeys forms: copy Form IDs, edit hidden fields, and bypass form cache." },
+  "extensionDescription": { "message": "Detect Dynamics 365 Journeys forms, copy form IDs, edit hidden fields and bulk-fill lookup fields." },
   "extensionDetails": { "message": "Extension details" },
   "extensionToggleLabel": { "message": "Extension features" },
   "enabled": { "message": "Enabled" },

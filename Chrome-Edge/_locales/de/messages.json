@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Dynamics 365 Journeys-Formulare prüfen: Formular-IDs kopieren, ausgeblendete Felder bearbeiten und den Formularcache umgehen." },
+  "extensionDescription": { "message": "Dynamics 365 Journeys-Formulare erkennen, IDs kopieren, versteckte Felder bearbeiten und Suchfelder mit mehreren Werten füllen." },
   "extensionDetails": { "message": "Erweiterungsdetails" },
   "extensionToggleLabel": { "message": "Erweiterungsfunktionen" },
   "enabled": { "message": "Aktiviert" },

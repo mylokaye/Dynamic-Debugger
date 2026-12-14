@@ -4,6 +4,7 @@
 // Access configuration via the global CONFIG object
 
 const HIDDEN_FIELDS_STYLE_ID = CONFIG.ELEMENT_IDS.HIDDEN_FIELDS_STYLE;
+const debugSelector = `[${CONFIG.HIDDEN_FIELD_DEBUG.MARKER_ATTRIBUTE}="true"]`;
 const hiddenFieldLabels = new Map();
 let hiddenFieldsEnabled = false;
 let hiddenFieldsObserver = null;
@@ -208,6 +209,10 @@ function getHiddenFieldDisplayName(hiddenField, fieldBlock) {
  * @returns {void}
  */
 function sanitizeHiddenFieldDebugElement(debugElement) {
+  // Site routing rules must only address the original field block.
+  debugElement.removeAttribute('data-targetproperty');
+  debugElement.removeAttribute('id');
+  debugElement.removeAttribute('hidden');
   debugElement.removeAttribute('data-hide');
   debugElement.style.removeProperty('display');
   debugElement.classList.add(CONFIG.HIDDEN_FIELD_DEBUG.CLASS_NAME);
@@ -376,6 +381,7 @@ function refreshHiddenFields() {
 
   if (fieldContainer) {
     for (const field of fieldContainer.querySelectorAll(CONFIG.SELECTORS.HIDDEN_FIELD_CANDIDATES)) {
+      if (field.closest(debugSelector)) continue;
       const labelAnchor = getHiddenFieldLabelAnchor(field);
       if (labelAnchor && !currentHiddenFields.has(labelAnchor)) {
         currentHiddenFields.set(labelAnchor, field);
@@ -418,7 +424,16 @@ function showHiddenFields() {
 
   if (hiddenFieldsObserver || !document.documentElement) return;
 
-  hiddenFieldsObserver = new MutationObserver(() => refreshHiddenFields());
+  hiddenFieldsObserver = new MutationObserver(records => {
+    // Ignore edits inside our copies and insertions of the copies themselves.
+    // A removal can be a site re-render, so reconcile missing editors.
+    const relevant = records.some(record => {
+      if (record.target.closest(debugSelector)) return false;
+      return record.type === 'attributes' || record.removedNodes.length > 0
+        || Array.from(record.addedNodes).some(node => !node.matches?.(debugSelector));
+    });
+    if (relevant) refreshHiddenFields();
+  });
   hiddenFieldsObserver.observe(document.documentElement, {
     childList: true,
     subtree: true,

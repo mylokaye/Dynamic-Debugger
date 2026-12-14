@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Dynamic Debugger" },
-  "extensionDescription": { "message": "Debuguj formularze Dynamics 365 Journeys: kopiuj ich ID, edytuj ukryte pola i omijaj pamięć podręczną formularzy." },
+  "extensionDescription": { "message": "Wykrywaj formularze Dynamics 365 Journeys, kopiuj ich ID, edytuj ukryte pola i zbiorczo wypełniaj pola wyszukiwania." },
   "extensionDetails": { "message": "Szczegóły rozszerzenia" },
   "extensionToggleLabel": { "message": "Funkcje rozszerzenia" },
   "enabled": { "message": "Włączone" },

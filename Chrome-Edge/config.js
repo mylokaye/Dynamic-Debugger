@@ -136,7 +136,7 @@ CONFIG.LOOKUP = {
   verifyMs: 2500
 };
 
-CONFIG.isLookupUrl = (url) => {
+CONFIG.isCrmUrl = (url) => {
   if (!URL.canParse(url)) return false;
   const { protocol, hostname } = new URL(url);
   return protocol === "https:" && /^[a-z0-9-]+\.crm\d*\.dynamics\.com$/.test(hostname);
@@ -156,3 +156,8 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof window !== 'undefined') {
   window.CONFIG = CONFIG;
 }
+
+
+// Embedded Journeys forms can be hosted outside Dynamics. The scanner also
+// requires a Dynamics lookup inside a marketing form on those pages.
+CONFIG.isLookupUrl = url => URL.canParse(url) && new URL(url).protocol === "https:";
