@@ -1,4 +1,4 @@
-![Dynamic Debugger](docs/banner.jpg)
+![Dynamic Debugger](assets/banner.jpg)
 
 # Dynamic Debugger (2.0.16)
 
