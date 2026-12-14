@@ -1,6 +1,6 @@
 ![Dynamic Debugger](docs/banner.jpg)
 
-# Dynamic Debugger
+# Dynamic Debugger (2.0.16)
 
 A Chrome and Microsoft Edge extension for Dynamics 365. Open the side panel to **Detect** a Journeys form or **Fill** a lookup with a list of names.
 
@@ -37,6 +37,6 @@ Dynamic Debugger stores only your enabled preference locally and collects no tel
 
 The extension requests access to all sites because third-party websites can embed Journeys forms. Fill supports Dynamics CRM pickers and Journeys lookup fields on HTTPS pages, including script-embedded forms. Open iframe forms at their standalone URL. See [privacy and permissions](docs/PRIVACY_POLICY.md).
 
-[Support](https://mylokaye.me) · [Changelog](CHANGELOG.md) · [Apache 2.0 licence](LICENSE)
+[Support](https://mylokaye.me) · [Apache 2.0 licence](LICENSE)
 
 An independent extension by Mylo Kaye, unaffiliated with Microsoft or Google.
