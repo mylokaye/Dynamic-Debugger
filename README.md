@@ -6,9 +6,9 @@ A Chrome and Microsoft Edge extension for Dynamics 365. Open the side panel to *
 
 ## Install
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/dynamics-365-form-debugge/kdhnliicfgopcijgepghgohnhafphohf) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dynamics-365-form-debugge/ceoaoafhphcpdokfdfkiilmndbepbbec)
+Install from the Chrome of Edge official extension store:
 
-To try **v2.0.16** from this repository, open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, select **Load unpacked** and choose [Chrome-Edge](Chrome-Edge/). No build step is required.
+[Chrome Web Store](https://chromewebstore.google.com/detail/dynamics-365-form-debugge/kdhnliicfgopcijgepghgohnhafphohf) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dynamics-365-form-debugge/ceoaoafhphcpdokfdfkiilmndbepbbec)
 
 Click the extension icon to open the side panel. Save any work before changing **Settings → Extension features**, as the toggle reloads the active page.
 
